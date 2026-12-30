@@ -1,6 +1,11 @@
+import { readFileSync } from "fs";
+import { join } from "path";
 import type { Config } from "jest";
 import { pathsToModuleNameMapper } from "ts-jest";
-import { compilerOptions } from "./tsconfig.json";
+
+const { compilerOptions } = JSON.parse(
+  readFileSync(join(process.cwd(), "tsconfig.json"), "utf8"),
+) as typeof import("./tsconfig.json");
 
 export default async (): Promise<Config> => ({
   verbose: true,
