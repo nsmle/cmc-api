@@ -14,6 +14,9 @@ const gitIgnores: string[] = readFileSync(".gitignore", "utf8")
 
 const isForBuild: boolean = process.argv.includes("build");
 const tsConfig: string = isForBuild ? "tsconfig.build.json" : "tsconfig.json";
+const lintFiles: string[] = isForBuild
+  ? ["src/**/*.{ts,tsx,cts,mts,js,cjs,mjs}"]
+  : ["src/**/*.{ts,tsx,cts,mts,js,cjs,mjs}", "tests/**/*.{ts,tsx,cts,mts,js,cjs,mjs}"];
 
 export default tsEslint.config(
   eslint.configs.recommended,
@@ -21,7 +24,7 @@ export default tsEslint.config(
   prettierConfig,
   eslintPluginPrettierRecommended,
   {
-    ignores: [...gitIgnores, "yarn.lock", ".gitignore"],
+    ignores: [...gitIgnores, "yarn.lock", ".gitignore", ...(isForBuild ? ["tests/**/*"] : [])],
   },
   {
     plugins: {
@@ -47,10 +50,9 @@ export default tsEslint.config(
     },
   },
   {
-    files: ["src/**/*.{ts,tsx,cts,mts,js,cjs,mjs}", "tests/**/*.{ts,tsx,cts,mts,js,cjs,mjs}"],
+    files: lintFiles,
     languageOptions: {
       parserOptions: {
-        projectService: true,
         project: tsConfig,
         tsconfigRootDir: __dirname,
         sourceType: "commonjs",
