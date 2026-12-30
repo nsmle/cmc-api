@@ -1,15 +1,23 @@
 # CoinMarketCap NodeJS Api wrapper
 
+![Status](https://img.shields.io/badge/status-deprecated-red)
+![Maintenance](https://img.shields.io/badge/maintained-no-red)
+
 The **[cmc-api](https://www.npmjs.com/package/cmc-api)** is an generic api wrapper for [CoinMarketCap](https://coinmarketcap.com).
 Supports endpoints cryptocurrency, exchanges (CEX), decentralized exchange (DEX), global metrics, community content and trends, tools and others.
 
-> [!IMPORTANT]  
-> This library is based on the [Official RestFul Json Api of CoinMarketCap](https://pro.coinmarketcap.com/api/v1).
-> Response data may change at any time, currently the sandbox and production responses may differ.
-> If you are using [TypeScript](https://www.typescriptlang.org/), consider using your own [generics](https://www.typescriptlang.org/docs/handbook/2/generics.html) type implementation in case there are any differences in response.
+> [!WARNING]
+> **This project is deprecated and is no longer maintained.**
 >
-> **CoinMarketCap Note**:
-> _Making HTTP requests on the client side with Javascript is currently prohibited through CORS configuration. This is to protect your [API Key](https://coinmarketcap.com/api/documentation/v1/#section/Quick-Start-Guide) which should not be visible to users of your application so your API Key is not stolen. Secure your API Key by routing calls through your own backend service._
+> CoinMarketCap now provides an official TypeScript/JavaScript SDK.<br/>
+> Developers are encouraged to migrate to the official SDK for continued API compatibility, new features, and support.
+>
+> - [Official SDK on npm](https://www.npmjs.com/package/@coinmarketcap/sdk)
+> - [Official SDK on GitHub](https://github.com/OpenCMC/coinmarketcap-api-typescript)
+> - [Official SDK Documentation](https://coinmarketcap.com/api/documentation/developer-tools/sdks/typescript)
+> - [Official MCP Server](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)
+>
+> This repository will remain publicly available for historical reference.
 
 ## Installation
 
